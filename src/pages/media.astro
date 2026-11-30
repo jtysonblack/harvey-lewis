@@ -119,22 +119,24 @@ const podcasts = [
       </div>
     </div>
 
-    <!-- Documentary feature -->
-    <section class="section--sm doc-banner">
+    <!-- Channel link -->
+    <section class="section--sm channel-banner">
       <div class="container">
-        <div class="doc-banner__inner">
+        <div class="channel-banner__inner">
+          <div class="channel-banner__icon">
+            <svg width="32" height="32" fill="var(--color-accent)" viewBox="0 0 24 24"><path d="M23.498 6.186a3.016 3.016 0 0 0-2.122-2.136C19.505 3.545 12 3.545 12 3.545s-7.505 0-9.377.505A3.017 3.017 0 0 0 .502 6.186C0 8.07 0 12 0 12s0 3.93.502 5.814a3.016 3.016 0 0 0 2.122 2.136c1.871.505 9.376.505 9.376.505s7.505 0 9.377-.505a3.015 3.015 0 0 0 2.122-2.136C24 15.93 24 12 24 12s0-3.93-.502-5.814zM9.545 15.568V8.432L15.818 12l-6.273 3.568z"/></svg>
+          </div>
           <div>
-            <p class="eyebrow">Documentary Film</p>
-            <h2 class="doc-banner__title display">Like Harvey Like Son</h2>
-            <p class="doc-banner__body">Now streaming on Amazon Prime Video.</p>
+            <p class="channel-banner__name display">Living Ultra with Harvey and Kelly</p>
+            <p class="channel-banner__desc">Harvey's personal YouTube channel — training, race prep, life on the trail.</p>
           </div>
           <a
-            href="https://www.amazon.com/gp/video/detail/0ITL5EILMNACM03Q86F1KVDWNI/"
+            href="https://youtube.com/@HarveyandKelly"
             target="_blank"
             rel="noopener"
             class="btn btn--primary"
           >
-            Watch on Prime →
+            Subscribe →
           </a>
         </div>
       </div>
@@ -189,28 +191,43 @@ const podcasts = [
 </Layout>
 
 <style>
-  /* Doc banner */
-  .doc-banner {
+  /* Channel banner */
+  .channel-banner {
     background: var(--color-surface);
     border-bottom: 1px solid var(--color-border);
   }
 
-  .doc-banner__inner {
+  .channel-banner__inner {
     display: flex;
-    justify-content: space-between;
     align-items: center;
-    gap: 2rem;
-    padding: 2rem 0;
+    gap: 1.5rem;
+    padding: 1.5rem 0;
+    flex-wrap: wrap;
   }
 
-  .doc-banner__title {
-    font-size: clamp(2rem, 5vw, 3rem);
-    margin: 0.5rem 0;
+  .channel-banner__icon {
+    flex-shrink: 0;
+    width: 56px;
+    height: 56px;
+    background: var(--color-bg-3);
+    border: 1px solid var(--color-border);
+    display: flex;
+    align-items: center;
+    justify-content: center;
   }
 
-  .doc-banner__body {
+  .channel-banner__name {
+    font-size: 1.25rem;
+    margin-bottom: 0.25rem;
+  }
+
+  .channel-banner__desc {
+    font-size: 0.875rem;
     color: var(--color-text-muted);
-    font-size: 0.9375rem;
+  }
+
+  .channel-banner a.btn {
+    margin-left: auto;
   }
 
   /* Articles */
@@ -332,9 +349,10 @@ const podcasts = [
       grid-template-columns: 1fr;
     }
 
-    .doc-banner__inner {
-      flex-direction: column;
-      align-items: flex-start;
+    .channel-banner a.btn {
+      margin-left: 0;
+      width: 100%;
+      justify-content: center;
     }
   }
 </style>
