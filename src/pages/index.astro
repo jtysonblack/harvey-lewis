@@ -58,6 +58,7 @@ const featuredVideos = [
         <a href="/speaking" class="btn btn--outline">Book Harvey</a>
       </div>
     </div>
+    <p class="hero__credit">Photo: Howie Stern</p>
     <div class="hero__scroll-hint">
       <span>Scroll</span>
       <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 5v14M5 12l7 7 7-7"/></svg>
@@ -85,7 +86,6 @@ const featuredVideos = [
     <div class="container intro__inner">
       <div class="intro__text">
         <p class="eyebrow">Who Is Harvey Lewis</p>
-        <div class="divider"></div>
         <h2 class="intro__headline serif">
           A different mode of being
         </h2>
@@ -137,7 +137,6 @@ const featuredVideos = [
   <section class="section videos-preview">
     <div class="container">
       <p class="eyebrow">Watch</p>
-      <div class="divider"></div>
       <h2 class="section-title display">Harvey In Action</h2>
       <div class="grid-2 videos-preview__grid">
         {featuredVideos.map(video => (
@@ -168,7 +167,6 @@ const featuredVideos = [
       <div class="cta-band__inner">
         <div>
           <p class="eyebrow">Speaking & Appearances</p>
-          <div class="divider"></div>
           <h2 class="cta-band__headline display">
             Bring Harvey to<br />Your Event
           </h2>
@@ -259,6 +257,17 @@ const featuredVideos = [
     justify-content: flex-end;
   }
 
+  .hero__credit {
+    position: absolute;
+    bottom: 1rem;
+    right: 1.5rem;
+    z-index: 2;
+    font-size: 0.6875rem;
+    color: var(--color-text-muted);
+    letter-spacing: 0.05em;
+    opacity: 0.7;
+  }
+
   .hero__scroll-hint {
     position: absolute;
     bottom: 2.5rem;
@@ -345,7 +354,7 @@ const featuredVideos = [
     padding: 2rem 2rem 2rem 2.5rem;
     background: var(--color-surface);
     position: sticky;
-    top: calc(var(--nav-height) + 2rem);
+    top: calc(var(--nav-height) + var(--topbar-height) + 2rem);
   }
 
   .pull-quote__text {

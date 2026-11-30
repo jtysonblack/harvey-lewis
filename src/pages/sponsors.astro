@@ -52,7 +52,6 @@ const sponsors = [
     <section class="section sponsors-section">
       <div class="container">
         <p class="eyebrow">Current Partners</p>
-        <div class="divider"></div>
         <h2 class="section-title display">Supported By</h2>
 
         <div class="sponsors-grid">
@@ -87,7 +86,6 @@ const sponsors = [
         <div class="partnership-inner">
           <div class="partnership-text">
             <p class="eyebrow">Work Together</p>
-            <div class="divider"></div>
             <h2 class="partnership-title display">
               Partner with<br />Harvey
             </h2>
@@ -165,7 +163,7 @@ const sponsors = [
   }
 
   .sponsor-card--squirrels .sponsor-card__name {
-    font-size: 1.125rem;
+    font-size: 1.625rem;
   }
 
   .sponsor-card--roadid .sponsor-card__photo {
@@ -272,7 +270,7 @@ const sponsors = [
     border: 1px solid var(--color-border);
     padding: 2rem;
     position: sticky;
-    top: calc(var(--nav-height) + 2rem);
+    top: calc(var(--nav-height) + var(--topbar-height) + 2rem);
   }
 
   .partnership-cta-card__title {

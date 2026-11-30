@@ -56,14 +56,13 @@ const timeline = [
               <li><span class="facts-list__label">Day Job</span><span>High School Teacher</span></li>
               <li><span class="facts-list__label">Diet</span><span>Vegan</span></li>
               <li><span class="facts-list__label">Record</span><span>450 mi / 108 hrs (2023)</span></li>
-              <li><span class="facts-list__label">Sponsors</span><span class="facts-list__sponsors-val">Rappid, Squirrel's Nut Butter, &amp; Tailwind</span></li>
+              <li><span class="facts-list__label">Sponsors</span><span class="facts-list__sponsors-val">Rappid, Squirrel's Nut Butter, &amp; Road ID</span></li>
             </ul>
           </div>
         </div>
 
         <div class="bio__text">
           <h2 class="bio__heading serif">The teacher who wouldn't quit</h2>
-          <div class="divider"></div>
 
           <p>Harvey Lewis was born in Wheeling, West Virginia and grew up in Berea, Ohio. He settled in Cincinnati, where he has spent his career teaching at the School for Creative and Performing Arts. He coaches and teaches. He grades papers. And on weekends, he runs longer than most people have ever been awake.</p>
 
@@ -100,7 +99,6 @@ const timeline = [
         </div>
         <div class="couple__text">
           <p class="eyebrow">Family</p>
-          <div class="divider"></div>
           <h2 class="couple__heading serif">Harvey & Kelly</h2>
           <p>
             Kelly has been Harvey's crew chief, training partner, and anchor through every multi-day race.
@@ -118,7 +116,6 @@ const timeline = [
     <section class="section timeline-section">
       <div class="container">
         <p class="eyebrow">Career Timeline</p>
-        <div class="divider"></div>
         <h2 class="section-heading display">The Record</h2>
         <div class="timeline">
           {timeline.map((item, i) => (
@@ -146,7 +143,6 @@ const timeline = [
           </div>
           <div class="doc-card__text">
             <p class="eyebrow">Documentary</p>
-            <div class="divider"></div>
             <h2 class="doc-card__title serif">Like Harvey Like Son</h2>
             <p class="doc-card__body">
               An Amazon Prime documentary following Harvey and his son. A portrait of endurance,
@@ -368,7 +364,7 @@ const timeline = [
     width: 100%;
     height: 100%;
     object-fit: cover;
-    object-position: center top;
+    object-position: center 20%;
     transition: transform 0.4s ease;
   }
 
@@ -410,7 +406,7 @@ const timeline = [
 
     .doc-card__photo-wrap {
       width: 100%;
-      aspect-ratio: 4/3;
+      aspect-ratio: 3/4;
     }
 
     .doc-card__text {
