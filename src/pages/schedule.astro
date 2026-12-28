@@ -13,8 +13,10 @@ const events = [
     name: 'Last Soul Ultra USA',
     location: 'Tennessee, USA',
     type: 'Race',
-    description: '',
-    link: '',
+    distances: ['Backyard Ultra'],
+    description: 'A last-person-standing backyard ultra format race. Runners complete a 4.167-mile loop every hour until only one remains.',
+    link: 'https://www.lastsoulultra.com',
+    logo: '/images/last-soul-ultra-logo.svg',
   },
   {
     year: 2027,
@@ -23,11 +25,23 @@ const events = [
     name: 'Go One More Ultra',
     location: 'Bare Ranch, Texas',
     type: 'Race',
+    distances: ['Backyard Ultra'],
     description: '',
-    link: '',
+    link: 'https://www.bareperformancenutrition.com/blogs/content/go-one-more-we-fuel-performance-bpn',
+    logo: '/images/bpn-logo.svg',
   },
 ];
-// ─────────────────────────────────────────────────────────────────────────────
+
+const MONTH_NAMES = ['January','February','March','April','May','June',
+                     'July','August','September','October','November','December'];
+
+// Group events by "MONTH YEAR"
+const grouped = {};
+events.forEach(ev => {
+  const key = `${MONTH_NAMES[ev.month]} ${ev.year}`;
+  if (!grouped[key]) grouped[key] = [];
+  grouped[key].push(ev);
+});
 
 const eventsJSON = JSON.stringify(events);
 ---
@@ -44,14 +58,54 @@ const eventsJSON = JSON.stringify(events);
         <p class="eyebrow page-hero__eyebrow">What's Coming</p>
         <h1 class="page-hero__title">Schedule</h1>
         <p class="page-hero__subtitle">
-          Races, speaking engagements, and appearances. Updated a few times a year.
+          Races, speaking engagements, and appearances. Keeping you up to date year round.
         </p>
       </div>
     </div>
 
-    <section class="section">
+    <section class="section schedule-section">
       <div class="container">
-        <div id="cal-root"></div>
+        {Object.entries(grouped).map(([monthLabel, monthEvents]) => (
+          <div class="schedule-month">
+            <h2 class="schedule-month__label eyebrow">{monthLabel.toUpperCase()}</h2>
+            <div class="schedule-month__divider"></div>
+
+            {monthEvents.map((ev, i) => (
+              <div class="event-row" data-event-index={events.indexOf(ev)}>
+                <div class="event-row__logo">
+                  {ev.logo ? (
+                    <img src={ev.logo} alt={ev.name} loading="lazy" />
+                  ) : (
+                    <div class="event-row__logo-placeholder">
+                      <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M13 2L3 14h9l-1 8 10-12h-9l1-8z"/></svg>
+                    </div>
+                  )}
+                </div>
+
+                <div class="event-row__date">
+                  <span class="event-row__date-month">{MONTH_NAMES[ev.month].slice(0, 3).toUpperCase()}</span>
+                  <span class="event-row__date-day">{ev.day}</span>
+                </div>
+
+                <div class="event-row__info">
+                  <h3 class="event-row__name" data-date={`${MONTH_NAMES[ev.month].slice(0, 3).toUpperCase()} ${ev.day}, ${ev.year}`}>{ev.name}</h3>
+                  <div class="event-row__meta">
+                    {ev.distances && ev.distances.map(d => (
+                      <span class="event-row__tag">{d}</span>
+                    ))}
+                  </div>
+                  <p class="event-row__location">{ev.location}</p>
+                </div>
+
+                <div class="event-row__actions">
+                  <button class="btn btn--outline event-row__btn" data-event-index={events.indexOf(ev)}>
+                    More Info
+                  </button>
+                </div>
+              </div>
+            ))}
+          </div>
+        ))}
       </div>
     </section>
 
@@ -60,12 +114,33 @@ const eventsJSON = JSON.stringify(events);
       <div id="event-popup__backdrop"></div>
       <div id="event-popup__card">
         <button id="event-popup__close" aria-label="Close">&times;</button>
-        <div id="event-popup__type"></div>
-        <div id="event-popup__name"></div>
-        <div id="event-popup__date"></div>
-        <div id="event-popup__location"></div>
+        <div id="event-popup__header">
+          <div id="event-popup__logo"></div>
+          <div>
+            <div id="event-popup__type"></div>
+            <div id="event-popup__name"></div>
+          </div>
+        </div>
+        <div id="event-popup__details">
+          <div class="popup-detail">
+            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><rect x="3" y="4" width="18" height="18" rx="2"/><path d="M16 2v4M8 2v4M3 10h18"/></svg>
+            <span id="event-popup__date"></span>
+          </div>
+          <div class="popup-detail">
+            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0 1 18 0z"/><circle cx="12" cy="10" r="3"/></svg>
+            <span id="event-popup__location"></span>
+          </div>
+          <div class="popup-detail" id="event-popup__distances-row" style="display:none;">
+            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M4 15s1-1 4-1 5 2 8 2 4-1 4-1V3s-1 1-4 1-5-2-8-2-4 1-4 1z"/><line x1="4" y1="22" x2="4" y2="15"/></svg>
+            <span id="event-popup__distances"></span>
+          </div>
+        </div>
         <div id="event-popup__desc"></div>
-        <a id="event-popup__link" href="#" target="_blank" rel="noopener" style="display:none;">Event Info →</a>
+        <div id="event-popup__footer">
+          <a id="event-popup__link" href="#" target="_blank" rel="noopener" class="btn btn--primary" style="display:none;">
+            Visit Website →
+          </a>
+        </div>
       </div>
     </div>
 
@@ -103,7 +178,6 @@ const events = JSON.parse(eventsJSON);
 
 const MONTH_NAMES = ['January','February','March','April','May','June',
                      'July','August','September','October','November','December'];
-const DAY_LABELS  = ['Sun','Mon','Tue','Wed','Thu','Fri','Sat'];
 
 function showPopup(ev) {
   const popup = document.getElementById('event-popup');
@@ -112,11 +186,32 @@ function showPopup(ev) {
   document.getElementById('event-popup__date').textContent =
     `${MONTH_NAMES[ev.month]} ${ev.day}, ${ev.year}`;
   document.getElementById('event-popup__location').textContent = ev.location || '';
-  document.getElementById('event-popup__desc').textContent = ev.description || '';
+
+  const distRow = document.getElementById('event-popup__distances-row');
+  const distEl = document.getElementById('event-popup__distances');
+  if (ev.distances && ev.distances.length > 0) {
+    distEl.textContent = ev.distances.join('  ·  ');
+    distRow.style.display = 'flex';
+  } else {
+    distRow.style.display = 'none';
+  }
+
+  const descEl = document.getElementById('event-popup__desc');
+  descEl.textContent = ev.description || '';
+  descEl.style.display = ev.description ? 'block' : 'none';
+
+  const logoEl = document.getElementById('event-popup__logo');
+  if (ev.logo) {
+    logoEl.innerHTML = `<img src="${ev.logo}" alt="${ev.name}" />`;
+    logoEl.style.display = 'flex';
+  } else {
+    logoEl.style.display = 'none';
+  }
+
   const link = document.getElementById('event-popup__link');
   if (ev.link) {
     link.href = ev.link;
-    link.style.display = 'inline-block';
+    link.style.display = 'inline-flex';
   } else {
     link.style.display = 'none';
   }
@@ -131,143 +226,142 @@ document.getElementById('event-popup__backdrop').addEventListener('click', hideP
 document.getElementById('event-popup__close').addEventListener('click', hidePopup);
 document.addEventListener('keydown', e => { if (e.key === 'Escape') hidePopup(); });
 
-function buildCalendar() {
-  const root = document.getElementById('cal-root');
-  if (!root) return;
-
-  const today = new Date();
-  const ty = today.getFullYear();
-  const tm = today.getMonth();
-  const td = today.getDate();
-
-  const grid = document.createElement('div');
-  grid.style.cssText = 'display:grid;grid-template-columns:repeat(3,1fr);gap:1.5rem;';
-  root.appendChild(grid);
-
-  for (let i = 0; i < 9; i++) {
-    const offset = tm + i;
-    const year  = ty + Math.floor(offset / 12);
-    const month = offset % 12;
-
-    const monthEvents = events.filter(e => e.year === year && e.month === month);
-    const hasEvents   = monthEvents.length > 0;
-    const eventDays   = new Map();
-    monthEvents.filter(e => e.day).forEach(e => eventDays.set(e.day, e));
-
-    const firstDow   = new Date(year, month, 1).getDay();
-    const daysInMonth = new Date(year, month + 1, 0).getDate();
-
-    const card = document.createElement('div');
-    card.style.cssText = `
-      background: var(--color-surface);
-      border: 1px solid ${hasEvents ? 'var(--color-accent)' : 'var(--color-border)'};
-      padding: 1.25rem;
-    `;
-
-    const hdr = document.createElement('div');
-    hdr.style.cssText = 'display:flex;justify-content:space-between;align-items:center;margin-bottom:1rem;';
-    hdr.innerHTML = `
-      <span style="font-family:var(--font-display);font-size:0.9375rem;letter-spacing:0.1em;color:var(--color-text);">
-        ${MONTH_NAMES[month].toUpperCase()}
-      </span>
-      <span style="font-size:0.8125rem;color:var(--color-text-muted);letter-spacing:0.05em;">${year}</span>
-    `;
-    card.appendChild(hdr);
-
-    const calGrid = document.createElement('div');
-    calGrid.style.cssText = `
-      display: grid;
-      grid-template-columns: repeat(7, 1fr);
-      gap: 2px;
-    `;
-
-    DAY_LABELS.forEach(d => {
-      const lbl = document.createElement('div');
-      lbl.style.cssText = `
-        text-align:center;
-        font-size:0.5625rem;
-        letter-spacing:0.08em;
-        font-weight:600;
-        color:var(--color-text-faint);
-        padding:0.25rem 0 0.5rem;
-      `;
-      lbl.textContent = d;
-      calGrid.appendChild(lbl);
-    });
-
-    for (let o = 0; o < firstDow; o++) {
-      const empty = document.createElement('div');
-      calGrid.appendChild(empty);
-    }
-
-    const isCurrentMonth = (year === ty && month === tm);
-    for (let d = 1; d <= daysInMonth; d++) {
-      const cell = document.createElement('div');
-      const isToday  = isCurrentMonth && d === td;
-      const isEvent  = eventDays.has(d);
-      const isPast   = isCurrentMonth ? d < td : (year < ty || (year === ty && month < tm));
-
-      let bg   = 'transparent';
-      let color = isPast ? 'var(--color-text-faint)' : 'var(--color-text-muted)';
-      let fw   = '400';
-      let outline = 'none';
-      let cursor = 'default';
-
-      if (isEvent) {
-        bg     = 'var(--color-accent)';
-        color  = '#000';
-        fw     = '700';
-        cursor = 'pointer';
-      } else if (isToday) {
-        outline = '1px solid var(--color-accent)';
-        color   = 'var(--color-text)';
-        fw      = '600';
-      }
-
-      cell.style.cssText = `
-        aspect-ratio:1;
-        display:flex;
-        align-items:center;
-        justify-content:center;
-        font-size:0.75rem;
-        background:${bg};
-        color:${color};
-        font-weight:${fw};
-        outline:${outline};
-        border-radius:2px;
-        cursor:${cursor};
-        transition:transform 0.15s ease;
-      `;
-      cell.textContent = d;
-
-      if (isEvent) {
-        const ev = eventDays.get(d);
-        cell.addEventListener('click', () => showPopup(ev));
-        cell.addEventListener('mouseenter', () => { cell.style.transform = 'scale(1.15)'; });
-        cell.addEventListener('mouseleave', () => { cell.style.transform = 'scale(1)'; });
-      }
-
-      calGrid.appendChild(cell);
-    }
-
-    card.appendChild(calGrid);
-    grid.appendChild(card);
-  }
-}
-
-buildCalendar();
-
-function updateCols() {
-  const grid = document.querySelector('#cal-root > div');
-  if (!grid) return;
-  const w = window.innerWidth;
-  grid.style.gridTemplateColumns = w < 700 ? '1fr' : w < 1050 ? 'repeat(2,1fr)' : 'repeat(3,1fr)';
-}
-window.addEventListener('resize', updateCols);
-updateCols();
+document.querySelectorAll('.event-row__btn').forEach(btn => {
+  btn.addEventListener('click', () => {
+    const idx = parseInt(btn.dataset.eventIndex, 10);
+    showPopup(events[idx]);
+  });
+});
 </script>
 
 <style>
+  /* ── Schedule list ───────────────────────────────────────────────────── */
+  .schedule-section {
+    padding-bottom: 3rem;
+  }
+
+  .schedule-month {
+    margin-bottom: 2rem;
+  }
+
+  .schedule-month__label {
+    font-size: 0.875rem;
+    letter-spacing: 0.15em;
+    color: var(--color-accent);
+    margin-bottom: 0.5rem;
+  }
+
+  .schedule-month__divider {
+    height: 1px;
+    background: var(--color-border);
+    margin-bottom: 0;
+  }
+
+  /* Event row */
+  .event-row {
+    display: grid;
+    grid-template-columns: 72px 64px 1fr auto;
+    gap: 1.25rem;
+    align-items: center;
+    padding: 1.25rem 0;
+    border-bottom: 1px solid var(--color-border);
+    transition: background 0.15s ease;
+  }
+
+  .event-row:hover {
+    background: rgba(255, 255, 255, 0.02);
+  }
+
+  .event-row__logo {
+    width: 72px;
+    height: 72px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    overflow: hidden;
+    border: 1px solid var(--color-border);
+    background: var(--color-surface);
+    flex-shrink: 0;
+  }
+
+  .event-row__logo img {
+    width: 100%;
+    height: 100%;
+    object-fit: contain;
+    padding: 0.5rem;
+  }
+
+  .event-row__logo-placeholder {
+    color: var(--color-text-faint);
+  }
+
+  .event-row__date {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    line-height: 1;
+    gap: 2px;
+  }
+
+  .event-row__date-month {
+    font-size: 0.6875rem;
+    font-weight: 600;
+    letter-spacing: 0.08em;
+    color: var(--color-accent);
+  }
+
+  .event-row__date-day {
+    font-family: var(--font-display);
+    font-size: 1.75rem;
+    color: var(--color-text);
+    letter-spacing: 0.02em;
+  }
+
+  .event-row__info {
+    display: flex;
+    flex-direction: column;
+    gap: 0.375rem;
+    min-width: 0;
+  }
+
+  .event-row__name {
+    font-size: 1.0625rem;
+    font-weight: 600;
+    color: var(--color-text);
+    line-height: 1.3;
+  }
+
+  .event-row__meta {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.5rem;
+  }
+
+  .event-row__tag {
+    font-size: 0.6875rem;
+    font-weight: 500;
+    letter-spacing: 0.04em;
+    padding: 0.1875rem 0.5rem;
+    background: var(--color-surface);
+    border: 1px solid var(--color-border);
+    color: var(--color-text-muted);
+  }
+
+  .event-row__location {
+    font-size: 0.8125rem;
+    color: var(--color-text-muted);
+  }
+
+  .event-row__actions {
+    flex-shrink: 0;
+  }
+
+  .event-row__btn {
+    padding: 0.625rem 1.25rem;
+    font-size: 0.75rem;
+    white-space: nowrap;
+  }
+
   /* ── Event popup ──────────────────────────────────────────────────────── */
   #event-popup {
     position: fixed;
@@ -281,18 +375,17 @@ updateCols();
   #event-popup__backdrop {
     position: absolute;
     inset: 0;
-    background: rgba(0,0,0,0.7);
+    background: rgba(0,0,0,0.75);
     backdrop-filter: blur(4px);
   }
 
   #event-popup__card {
     position: relative;
     background: var(--color-surface);
-    border: 1px solid var(--color-accent);
+    border: 1px solid var(--color-border);
     padding: 2.5rem;
-    max-width: 420px;
+    max-width: 520px;
     width: 90%;
-    text-align: center;
   }
 
   #event-popup__close {
@@ -310,13 +403,39 @@ updateCols();
     color: var(--color-text);
   }
 
+  #event-popup__header {
+    display: flex;
+    align-items: center;
+    gap: 1.25rem;
+    margin-bottom: 1.5rem;
+  }
+
+  #event-popup__logo {
+    width: 64px;
+    height: 64px;
+    flex-shrink: 0;
+    border: 1px solid var(--color-border);
+    background: var(--color-bg);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    overflow: hidden;
+  }
+
+  #event-popup__logo img {
+    width: 100%;
+    height: 100%;
+    object-fit: contain;
+    padding: 0.375rem;
+  }
+
   #event-popup__type {
     font-family: var(--font-body);
     font-size: 0.625rem;
     font-weight: 600;
     letter-spacing: 0.15em;
     color: var(--color-accent);
-    margin-bottom: 0.75rem;
+    margin-bottom: 0.375rem;
   }
 
   #event-popup__name {
@@ -326,40 +445,45 @@ updateCols();
     text-transform: uppercase;
     color: var(--color-text);
     line-height: 1.1;
-    margin-bottom: 1rem;
   }
 
-  #event-popup__date {
-    font-family: var(--font-body);
-    font-size: 0.9375rem;
-    color: var(--color-text);
-    margin-bottom: 0.25rem;
+  #event-popup__details {
+    display: flex;
+    flex-direction: column;
+    gap: 0.625rem;
+    margin-bottom: 1.25rem;
+    padding: 1.25rem;
+    background: var(--color-bg);
+    border: 1px solid var(--color-border);
   }
 
-  #event-popup__location {
-    font-family: var(--font-body);
+  .popup-detail {
+    display: flex;
+    align-items: center;
+    gap: 0.75rem;
     font-size: 0.875rem;
     color: var(--color-text-muted);
-    margin-bottom: 1rem;
+  }
+
+  .popup-detail svg {
+    color: var(--color-accent);
+    flex-shrink: 0;
   }
 
   #event-popup__desc {
     font-size: 0.875rem;
     color: var(--color-text-muted);
-    line-height: 1.7;
+    line-height: 1.75;
+    margin-bottom: 1.5rem;
+  }
+
+  #event-popup__footer {
+    display: flex;
+    justify-content: flex-end;
   }
 
   #event-popup__link {
-    display: inline-block;
-    margin-top: 1.25rem;
-    font-family: var(--font-body);
     font-size: 0.8125rem;
-    font-weight: 600;
-    color: var(--color-accent);
-    text-decoration: none;
-  }
-  #event-popup__link:hover {
-    color: var(--color-accent-light);
   }
 
   /* ── Book section ─────────────────────────────────────────────────────── */
@@ -405,7 +529,47 @@ updateCols();
     line-height: 1.6;
   }
 
+  /* ── Responsive ───────────────────────────────────────────────────────── */
   @media (max-width: 768px) {
+    .event-row {
+      grid-template-columns: 56px 1fr auto;
+      gap: 1rem;
+    }
+
+    .event-row__logo {
+      width: 56px;
+      height: 56px;
+    }
+
+    .event-row__date {
+      display: none;
+    }
+
+    .event-row__info {
+      grid-column: 2;
+    }
+
+    .event-row__name::before {
+      content: attr(data-date);
+      display: block;
+      font-family: var(--font-body);
+      font-size: 0.6875rem;
+      font-weight: 600;
+      letter-spacing: 0.08em;
+      color: var(--color-accent);
+      margin-bottom: 0.25rem;
+    }
+
+    .event-row__actions {
+      grid-column: 3;
+      align-self: center;
+    }
+
+    .event-row__btn {
+      padding: 0.5rem 0.75rem;
+      font-size: 0.6875rem;
+    }
+
     .book-inner {
       grid-template-columns: 1fr;
       gap: 3rem;
