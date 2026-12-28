@@ -14,21 +14,27 @@ const events = [
     location: 'Tennessee, USA',
     type: 'Race',
     distances: ['Backyard Ultra'],
-    description: 'A last-person-standing backyard ultra format race. Runners complete a 4.167-mile loop every hour until only one remains.',
+    description: 'Last Soul Ultra is a global backyard ultra series founded by Kim Gottwald and Alexander Krenzek. Billed as "the backyard ultra with no finish line," runners complete a 6.706 km loop every hour until only one remains. The 2027 season is a World Series format with qualifiers in the USA, UK, and Australia leading to a final in Germany. This is Qualifier 01.',
     link: 'https://www.lastsoulultra.com',
     logo: '/images/last-soul-ultra-logo.svg',
+    banner: '',
+    organizer: 'Last Soul IP GmbH',
+    capacity: '',
   },
   {
     year: 2027,
     month: 4, // May
-    day: 21,
+    day: 1,
     name: 'Go One More Ultra',
-    location: 'Bare Ranch, Texas',
+    location: 'Round Rock, Texas',
     type: 'Race',
     distances: ['Backyard Ultra'],
-    description: '',
-    link: 'https://www.bareperformancenutrition.com/blogs/content/go-one-more-we-fuel-performance-bpn',
-    logo: '/images/bpn-logo.svg',
+    description: 'Go One More Ultra is the official backyard ultra hosted by Bare Performance Nutrition at Nick Bare\'s ranch in Texas. 175 runners take on a 4.167-mile loop every hour in a last-person-standing format. Race directed by Hope Murray, the event draws athletes from around the world to one of the most anticipated backyard ultras on the calendar.',
+    link: 'https://bigsbackyardultra.com/races/g1m-ultra/',
+    logo: '/images/g1m-ultra-thumb.jpg',
+    banner: '/images/g1m-ultra-banner.jpg',
+    organizer: 'Bare Performance Nutrition',
+    capacity: '175 runners',
   },
 ];
 
@@ -114,32 +120,34 @@ const eventsJSON = JSON.stringify(events);
       <div id="event-popup__backdrop"></div>
       <div id="event-popup__card">
         <button id="event-popup__close" aria-label="Close">&times;</button>
-        <div id="event-popup__header">
-          <div id="event-popup__logo"></div>
-          <div>
-            <div id="event-popup__type"></div>
-            <div id="event-popup__name"></div>
+        <div id="event-popup__banner"></div>
+        <div id="event-popup__body">
+          <div id="event-popup__tags"></div>
+          <div id="event-popup__name"></div>
+          <div id="event-popup__details">
+            <div class="popup-detail">
+              <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><rect x="3" y="4" width="18" height="18" rx="2"/><path d="M16 2v4M8 2v4M3 10h18"/></svg>
+              <span id="event-popup__date"></span>
+            </div>
+            <div class="popup-detail">
+              <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0 1 18 0z"/><circle cx="12" cy="10" r="3"/></svg>
+              <span id="event-popup__location"></span>
+            </div>
+            <div class="popup-detail" id="event-popup__capacity-row" style="display:none;">
+              <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M17 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="M23 21v-2a4 4 0 0 0-3-3.87"/><path d="M16 3.13a4 4 0 0 1 0 7.75"/></svg>
+              <span id="event-popup__capacity"></span>
+            </div>
+            <div class="popup-detail" id="event-popup__organizer-row" style="display:none;">
+              <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M4 15s1-1 4-1 5 2 8 2 4-1 4-1V3s-1 1-4 1-5-2-8-2-4 1-4 1z"/><line x1="4" y1="22" x2="4" y2="15"/></svg>
+              <span id="event-popup__organizer"></span>
+            </div>
           </div>
-        </div>
-        <div id="event-popup__details">
-          <div class="popup-detail">
-            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><rect x="3" y="4" width="18" height="18" rx="2"/><path d="M16 2v4M8 2v4M3 10h18"/></svg>
-            <span id="event-popup__date"></span>
+          <div id="event-popup__desc"></div>
+          <div id="event-popup__footer">
+            <a id="event-popup__link" href="#" target="_blank" rel="noopener" class="btn btn--primary" style="display:none;">
+              Visit Website →
+            </a>
           </div>
-          <div class="popup-detail">
-            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0 1 18 0z"/><circle cx="12" cy="10" r="3"/></svg>
-            <span id="event-popup__location"></span>
-          </div>
-          <div class="popup-detail" id="event-popup__distances-row" style="display:none;">
-            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M4 15s1-1 4-1 5 2 8 2 4-1 4-1V3s-1 1-4 1-5-2-8-2-4 1-4 1z"/><line x1="4" y1="22" x2="4" y2="15"/></svg>
-            <span id="event-popup__distances"></span>
-          </div>
-        </div>
-        <div id="event-popup__desc"></div>
-        <div id="event-popup__footer">
-          <a id="event-popup__link" href="#" target="_blank" rel="noopener" class="btn btn--primary" style="display:none;">
-            Visit Website →
-          </a>
         </div>
       </div>
     </div>
@@ -181,32 +189,49 @@ const MONTH_NAMES = ['January','February','March','April','May','June',
 
 function showPopup(ev) {
   const popup = document.getElementById('event-popup');
-  document.getElementById('event-popup__type').textContent = ev.type.toUpperCase();
+
+  const bannerEl = document.getElementById('event-popup__banner');
+  if (ev.banner) {
+    bannerEl.innerHTML = `<img src="${ev.banner}" alt="${ev.name}" />`;
+    bannerEl.style.display = 'block';
+  } else if (ev.logo) {
+    bannerEl.innerHTML = `<div class="popup-banner-logo"><img src="${ev.logo}" alt="${ev.name}" /></div>`;
+    bannerEl.style.display = 'block';
+  } else {
+    bannerEl.style.display = 'none';
+  }
+
+  const tagsEl = document.getElementById('event-popup__tags');
+  const tags = [ev.type];
+  if (ev.distances) tags.push(...ev.distances);
+  tagsEl.innerHTML = tags.map(t => `<span class="popup-tag">${t}</span>`).join('');
+
   document.getElementById('event-popup__name').textContent = ev.name;
   document.getElementById('event-popup__date').textContent =
     `${MONTH_NAMES[ev.month]} ${ev.day}, ${ev.year}`;
   document.getElementById('event-popup__location').textContent = ev.location || '';
 
-  const distRow = document.getElementById('event-popup__distances-row');
-  const distEl = document.getElementById('event-popup__distances');
-  if (ev.distances && ev.distances.length > 0) {
-    distEl.textContent = ev.distances.join('  ·  ');
-    distRow.style.display = 'flex';
+  const capRow = document.getElementById('event-popup__capacity-row');
+  const capEl = document.getElementById('event-popup__capacity');
+  if (ev.capacity) {
+    capEl.textContent = ev.capacity;
+    capRow.style.display = 'flex';
   } else {
-    distRow.style.display = 'none';
+    capRow.style.display = 'none';
+  }
+
+  const orgRow = document.getElementById('event-popup__organizer-row');
+  const orgEl = document.getElementById('event-popup__organizer');
+  if (ev.organizer) {
+    orgEl.textContent = `Organised by ${ev.organizer}`;
+    orgRow.style.display = 'flex';
+  } else {
+    orgRow.style.display = 'none';
   }
 
   const descEl = document.getElementById('event-popup__desc');
   descEl.textContent = ev.description || '';
   descEl.style.display = ev.description ? 'block' : 'none';
-
-  const logoEl = document.getElementById('event-popup__logo');
-  if (ev.logo) {
-    logoEl.innerHTML = `<img src="${ev.logo}" alt="${ev.name}" />`;
-    logoEl.style.display = 'flex';
-  } else {
-    logoEl.style.display = 'none';
-  }
 
   const link = document.getElementById('event-popup__link');
   if (ev.link) {
@@ -370,6 +395,7 @@ document.querySelectorAll('.event-row__btn').forEach(btn => {
     display: flex;
     align-items: center;
     justify-content: center;
+    padding: 2rem;
   }
 
   #event-popup__backdrop {
@@ -383,75 +409,97 @@ document.querySelectorAll('.event-row__btn').forEach(btn => {
     position: relative;
     background: var(--color-surface);
     border: 1px solid var(--color-border);
-    padding: 2.5rem;
-    max-width: 520px;
-    width: 90%;
+    max-width: 560px;
+    width: 100%;
+    max-height: 90vh;
+    overflow-y: auto;
   }
 
   #event-popup__close {
     position: absolute;
     top: 0.75rem;
     right: 1rem;
-    background: none;
+    background: rgba(0,0,0,0.5);
     border: none;
-    color: var(--color-text-muted);
+    color: #fff;
     font-size: 1.5rem;
     cursor: pointer;
     line-height: 1;
-  }
-  #event-popup__close:hover {
-    color: var(--color-text);
-  }
-
-  #event-popup__header {
-    display: flex;
-    align-items: center;
-    gap: 1.25rem;
-    margin-bottom: 1.5rem;
-  }
-
-  #event-popup__logo {
-    width: 64px;
-    height: 64px;
-    flex-shrink: 0;
-    border: 1px solid var(--color-border);
-    background: var(--color-bg);
+    z-index: 2;
+    width: 2rem;
+    height: 2rem;
     display: flex;
     align-items: center;
     justify-content: center;
-    overflow: hidden;
+  }
+  #event-popup__close:hover {
+    background: rgba(0,0,0,0.7);
   }
 
-  #event-popup__logo img {
+  #event-popup__banner {
     width: 100%;
-    height: 100%;
-    object-fit: contain;
-    padding: 0.375rem;
+    overflow: hidden;
+    background: #000;
   }
 
-  #event-popup__type {
-    font-family: var(--font-body);
-    font-size: 0.625rem;
-    font-weight: 600;
-    letter-spacing: 0.15em;
-    color: var(--color-accent);
-    margin-bottom: 0.375rem;
+  #event-popup__banner img {
+    width: 100%;
+    height: auto;
+    display: block;
+  }
+
+  :global(.popup-banner-logo) {
+    width: 100%;
+    height: 140px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    background: var(--color-bg);
+    padding: 1.5rem 3rem;
+  }
+
+  :global(.popup-banner-logo img) {
+    max-width: 100%;
+    max-height: 100%;
+    object-fit: contain;
+  }
+
+  #event-popup__body {
+    padding: 1.75rem 2rem 2rem;
+  }
+
+  #event-popup__tags {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.5rem;
+    margin-bottom: 0.75rem;
+  }
+
+  :global(.popup-tag) {
+    font-size: 0.6875rem;
+    font-weight: 500;
+    letter-spacing: 0.04em;
+    padding: 0.25rem 0.625rem;
+    background: var(--color-bg);
+    border: 1px solid var(--color-border);
+    color: var(--color-text-muted);
   }
 
   #event-popup__name {
     font-family: var(--font-display);
-    font-size: 1.75rem;
+    font-size: 2rem;
     letter-spacing: 0.06em;
     text-transform: uppercase;
     color: var(--color-text);
     line-height: 1.1;
+    margin-bottom: 1.25rem;
   }
 
   #event-popup__details {
     display: flex;
     flex-direction: column;
-    gap: 0.625rem;
-    margin-bottom: 1.25rem;
+    gap: 0.75rem;
+    margin-bottom: 1.5rem;
     padding: 1.25rem;
     background: var(--color-bg);
     border: 1px solid var(--color-border);
@@ -479,11 +527,13 @@ document.querySelectorAll('.event-row__btn').forEach(btn => {
 
   #event-popup__footer {
     display: flex;
-    justify-content: flex-end;
+    gap: 0.75rem;
   }
 
   #event-popup__link {
     font-size: 0.8125rem;
+    width: 100%;
+    justify-content: center;
   }
 
   /* ── Book section ─────────────────────────────────────────────────────── */
@@ -568,6 +618,18 @@ document.querySelectorAll('.event-row__btn').forEach(btn => {
     .event-row__btn {
       padding: 0.5rem 0.75rem;
       font-size: 0.6875rem;
+    }
+
+    #event-popup {
+      padding: 1rem;
+    }
+
+    #event-popup__body {
+      padding: 1.25rem 1.25rem 1.5rem;
+    }
+
+    #event-popup__name {
+      font-size: 1.5rem;
     }
 
     .book-inner {
